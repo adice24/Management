@@ -16,10 +16,10 @@ import { SPRING_SNAPPY } from "@/lib/animation-config"
 import { TrendingUp, Users, Target, Award } from "lucide-react"
 
 const stats = [
-  { label: "Avg Performance", value: 87, suffix: "%", delta: 5, icon: TrendingUp, glowColor: "indigo" as const },
-  { label: "Task Completion", value: 89, suffix: "%", delta: 8, icon: Target, glowColor: "emerald" as const },
-  { label: "Active Interns", value: 94, delta: 12, icon: Users, glowColor: "violet" as const },
-  { label: "Top Performers", value: 23, delta: 4, icon: Award, glowColor: "amber" as const },
+  { label: "Avg Performance", value: 87, suffix: "%", delta: 5, icon: TrendingUp, glowColor: "cyprus" as const },
+  { label: "Task Completion", value: 89, suffix: "%", delta: 8, icon: Target, glowColor: "sage" as const },
+  { label: "Active Interns", value: 94, delta: 12, icon: Users, glowColor: "terracotta" as const },
+  { label: "Top Performers", value: 23, delta: 4, icon: Award, glowColor: "gold" as const },
 ]
 
 const topPerformers = [
