@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #09090b;
+  --bg-surface: #0f0f13;
+  --bg-elevated: #18181d;
+  --bg-hover: #1f1f26;
+  --border: #27272a;
+  --border-hover: #3f3f46;
+  --accent-primary: #f97316;
+  --accent-primary-hover: #ea580c;
+  --accent-primary-muted: rgba(249, 115, 22, 0.15);
+  --accent-success: #22c55e;
+  --accent-success-muted: rgba(34, 197, 94, 0.15);
+  --accent-warning: #eab308;
+  --accent-warning-muted: rgba(234, 179, 8, 0.15);
+  --accent-danger: #ef4444;
+  --accent-danger-muted: rgba(239, 68, 68, 0.15);
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #71717a;
+  --text-muted: #52525b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-base text-text-primary antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    @apply font-bold tracking-tight;
+  }
+
+  input, select, textarea {
+    @apply text-sm;
+    font-family: 'Inter', sans-serif;
+  }
+
+  ::selection {
+    background: rgba(249, 115, 22, 0.3);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-bg-surface border border-border;
+  }
+
+  .glass-elevated {
+    @apply bg-bg-elevated border border-border;
+  }
+
+  .btn-primary {
+    @apply bg-accent-primary hover:bg-accent-primary-hover text-white font-semibold 
+           px-6 py-3 rounded-xl transition-all duration-200 
+           shadow-[0_0_20px_rgba(249,115,22,0.2)] hover:shadow-[0_0_30px_rgba(249,115,22,0.35)]
+           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-bg-elevated hover:bg-bg-hover text-text-primary font-medium 
+           px-5 py-2.5 rounded-xl border border-border hover:border-border-hover 
+           transition-all duration-200 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply text-text-secondary hover:text-text-primary hover:bg-bg-elevated 
+           px-4 py-2 rounded-lg transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply text-accent-danger hover:bg-accent-danger/10 
+           px-4 py-2 rounded-lg transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full bg-bg-elevated border border-border rounded-xl py-3 px-4 
+           text-text-primary placeholder:text-text-muted
+           focus:outline-none focus:border-accent-primary focus:ring-2 focus:ring-accent-primary/20 
+           transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-bg-surface border border-border rounded-2xl;
+  }
+
+  .card-hover {
+    @apply bg-bg-surface border border-border rounded-2xl 
+           hover:border-border-hover hover:bg-bg-elevated/50 
+           transition-all duration-300;
+  }
+
+  .badge {
+    @apply px-2.5 py-1 rounded-md text-[11px] font-semibold uppercase tracking-wider;
+  }
+
+  .badge-active {
+    @apply bg-accent-success-muted text-accent-success;
+  }
+
+  .badge-completed {
+    @apply bg-accent-warning-muted text-accent-warning;
+  }
+
+  .badge-terminated {
+    @apply bg-accent-danger-muted text-accent-danger;
+  }
+
+  .section-title {
+    @apply text-xs font-semibold uppercase tracking-wider text-text-tertiary;
+  }
+
+  .page-title {
+    @apply text-3xl font-bold text-text-primary;
+  }
+
+  .stat-value {
+    @apply text-2xl font-bold text-text-primary tabular-nums;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-text-muted;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(249, 115, 22, 0.15); }
+  50% { box-shadow: 0 0 30px rgba(249, 115, 22, 0.3); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Table Styles */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Number input arrows hide */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
